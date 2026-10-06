@@ -31,11 +31,14 @@ ENV RUSTUP_HOME=/usr/local/rustup \
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | \
         sh -s -- -y --profile minimal --default-toolchain stable
 
-# Clone and build FIPS
+# Clone and build FIPS. The version lives in an ARG consumed by the clone
+# instruction so bumping it busts the clone layer's cache (a stale cached
+# clone may not contain the new tag) and so it can be overridden at build
+# time with --build-arg FIPS_VERSION=vX.Y.Z.
+ARG FIPS_VERSION=v0.5.2
 WORKDIR /usr/src
-RUN git clone https://github.com/jmcorgan/fips.git
+RUN git clone --depth 1 --branch ${FIPS_VERSION} https://github.com/jmcorgan/fips.git
 WORKDIR /usr/src/fips
-RUN git reset --hard v0.5.0
 RUN cargo install cargo-deb && cargo deb
 # Artifact: /usr/src/fips/target/debian/fips_*.deb
 
