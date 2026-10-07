@@ -148,6 +148,12 @@ transports:
 #     icmp_timeout: 30
 
 peers: 
+  - npub: "npub1ven0tdvy2u8hygx0ga2p36efuefcqc6wxjmft57xlk3z5vdftc8sp3let9"
+    alias: "bitcoinpark"
+    addresses:
+      - transport: udp
+        addr: "136.41.161.69:2121"
+    connect_policy: auto_connect
   - npub: "npub1qmc3cvfz0yu2hx96nq3gp55zdan2qclealn7xshgr448d3nh6lks7zel98"
     alias: "test-us01"
     addresses:
