@@ -13,6 +13,7 @@
 # carries the Rust toolchain and build prerequisites.
 FROM debian:13 AS fips-build
 
+RUN apt-get update && apt-get upgrade -y
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
@@ -48,6 +49,8 @@ RUN cargo install cargo-deb && cargo deb
 FROM debian:13 AS fips
 
 COPY --from=fips-build /usr/src/fips/target/debian/fips_*.deb /tmp/
+
+RUN apt-get update && apt-get upgrade -y
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         /tmp/fips_*.deb \
@@ -77,6 +80,7 @@ ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # [::1]:5354, everything else to the host's upstream resolvers.
 FROM debian:13 AS dnsmasq
 
+RUN apt-get update && apt-get upgrade -y
 RUN apt-get update \
     && apt-get install -y --no-install-recommends dnsmasq \
     && rm -rf /var/lib/apt/lists/*
@@ -92,6 +96,7 @@ ENTRYPOINT ["/usr/sbin/dnsmasq", "--no-daemon"]
 # to servers on the FIPS network (ProxyJump).
 FROM debian:13 AS sshd
 
+RUN apt-get update && apt-get upgrade -y
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         openssh-server \
