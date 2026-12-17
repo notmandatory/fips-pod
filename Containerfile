@@ -36,7 +36,7 @@ RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | \
 # instruction so bumping it busts the clone layer's cache (a stale cached
 # clone may not contain the new tag) and so it can be overridden at build
 # time with --build-arg FIPS_VERSION=vX.Y.Z.
-ARG FIPS_VERSION=v0.5.3
+ARG FIPS_VERSION=v0.5.4
 WORKDIR /usr/src
 RUN git clone --depth 1 --branch ${FIPS_VERSION} https://github.com/jmcorgan/fips.git
 WORKDIR /usr/src/fips

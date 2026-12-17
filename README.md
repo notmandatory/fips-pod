@@ -25,7 +25,7 @@ The pod (`fips-pod`) is made of three single-process containers that share one n
 └────────────────────── published: 127.0.0.1:2222:22 (on the pod) ─────────────┘
 ```
 
-- **`fips`** — the FIPS daemon (built from source, pinned to `v0.5.2` on
+- **`fips`** — the FIPS daemon (built from source, pinned to `v0.5.4` on
   Debian 13), run as PID 1 via `exec` for clean signal handling. Brings up
   the `fips0` TUN interface, then `entrypoint.sh` loads the
   `/etc/fips/fips.nft` baseline: default-deny on all unsolicited inbound
@@ -150,7 +150,7 @@ Notes:
 ## Repository layout
 
 ```
-Containerfile    # multi-stage build: fips (Rust build of FIPS v0.5.2), dnsmasq, sshd
+Containerfile    # multi-stage build: fips (Rust build of FIPS v0.5.4), dnsmasq, sshd
 Justfile         # podman machine / image / pod lifecycle recipes
 entrypoint.sh    # fips container: exec fips as PID 1; load nftables baseline once fips0 is up
 etc/fips/        # fips.yaml, hosts, fips.nft, peers.allow/deny, identity keys (gitignored)
